@@ -1,3 +1,4 @@
 # 上載紀錄（晶晶自動提交形式化證明）
 # 格式：日期 | 目的地 | 檔案 | commit/PR | 證明咗乜 | 未證明乜
 # 授權：Shum 2026-12-30。界線：編譯通過、無 sorry、公理標準、陳述對應原意；列黃色，唔升定稿；Palomar 封裝殼可隨意使用（Shum 2026-12-30 授權）。
+2026-12-30 | Dominic3203/lean4-algebraic-interference proofs/（main，黃色，唔升定稿） | proofs/TriangleMaxCut.lean | 7ed8db256ec86fb9b40536a5607218cb6e590976 | 證明咗：三角形三頂點任意 ±1 賦值割值 ≤2（triangle_cut_le_two）、2 可達到 a=b=1,c=-1（triangle_cut_two_attainable）、合併主定理最大割值=2（triangle_max_cut_eq_two）、三邊唔可同時異號（triangle_not_all_edges_cut）、異號⇔乘積=-1 對應鎖（cutEdge_eq_one_iff）；編譯格：Lean core（無 Mathlib import）本地 Lean 4.36.0 編譯 exit 0、無 sorry、公理 propext/Quot.sound（標準三個子集，達到例無公理）；陳述對應格：頂點 a,b,c∈{+1,-1}、邊 (a,b)(b,c)(c,a)、割值=異號邊數 | 未證明：一般圖最大割、奇環、加權版本；未喺 repo lean-toolchain v4.28.0 環境重編（只用 core 語法）；Palomar 封裝殼今次無郁
