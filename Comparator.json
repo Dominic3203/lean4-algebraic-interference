@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "nabla_field_annihilation"
+    "odd_cycle_max_cut"
   ],
   "permitted_axioms": [
     "propext",

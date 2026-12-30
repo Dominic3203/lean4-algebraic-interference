@@ -1,8 +1,8 @@
 version: "1.0"
 
 project:
-  name: "nabla_field_annihilation"
-  description: "Formal proof of higher-dimensional Nabla field annihilation over Boolean hypercube in Lean 4."
+  name: "odd_cycle_max_cut"
+  description: "Maximum cut of an odd cycle equals n - 1: for a cycle on 2m+1 vertices with Bool (+1/-1) assignments, the number of cut edges is at most 2m and 2m is attainable. Formalised in Lean 4 core only, no Mathlib."
   authors:
     - "Dominic Shum"
   responsible_maintainers:
@@ -10,12 +10,12 @@ project:
   license: "MIT"
 
 sources:
-  - title: "Higher-Dimensional Nabla Field Annihilation"
+  - title: "Odd Cycle Maximum Cut (frustration bound)"
     authors:
       - "Dominic Shum"
     type: "original-proof"
     relationship: "other"
-    note: "Original proof by Dominic Shum using mutual induction and parity cancellation."
+    note: "Triangle case is the classical frustration example (antiferromagnetic Ising triangle / MaxCut teaching example); the odd-cycle bound n-1 and its parity mechanism are standard folklore. This package formalises the statement and proof in Lean; no novelty claim is made for the mathematical result itself. Prepared for Palomar Registry submission, not yet submitted (awaiting maintainer decision)."
 
 classification:
   arxiv:
@@ -24,18 +24,18 @@ classification:
 files:
   challenge: "Challenge.lean"
   solution: "Solution.lean"
+  comparator: "Comparator.json"
 
 technical_details:
   lean_version: "leanprover/lean4:v4.28.0"
-  dependencies:
-    - name: "Mathlib"
-      version: "main"
+  dependencies: []
+  notes: "Lean core only, no Mathlib import. Compiled locally with Lean 4.37.1 (proof originally compiled under 4.36.0) (exit 0, no sorry in Solution.lean; Challenge.lean contains the statement with sorry by design for comparator checking). Not yet recompiled in the v4.28.0 toolchain environment; only core syntax is used, so risk is low but unverified for that version."
 
 automation:
   methods:
     - method: "agent"
-      framework: "Lean 4 with LLM-assisted tactic discovery and syntax completion"
-  notes: "Interactive theorem proving in Lean 4 with LLM-assisted tactic discovery and syntax completion."
+      framework: "Lean 4 proof written by AI agent 晶晶 (Muse) under Dominic Shum's authorisation and research plan, 2026-12-30"
+  notes: "Automated formalisation pipeline: statement correspondence and compilation checked as separate cells; upload record in proofs/upload.log. Tier: yellow (living document, not final)."
 
 review:
   status: "author-verified"
@@ -44,8 +44,16 @@ disclosures:
   ai_usage:
     category: "hybrid"
     statement: >
-      The core theoretical framework and mathematical proof design were conceptualized 
-      by Dominic Shum. AI language models were used as interactive assistants to suggest Lean tactics and assist with syntax boilerplate.
+      The research direction, core mechanism (cancellation / parity),
+      and authorisation are Dominic Shum's. The Lean formalisation,
+      packaging, and documentation were produced by the AI agent 晶晶
+      and machine-checked by the Lean kernel. Statement-to-intent
+      correspondence is documented in Challenge.lean docstrings.
   axioms_used:
     standard_only: true
     custom_axioms: []
+    note: "odd_cycle_max_cut depends only on the standard three axioms (propext, Classical.choice, Quot.sound) as printed by the local Lean."
+  limitations: >
+    Does not cover general-graph MaxCut, weighted MaxCut, or even
+    cycles. Not yet submitted to Palomar Registry; package prepared
+    only. Not recompiled under Lean v4.28.0 (see technical_details).
