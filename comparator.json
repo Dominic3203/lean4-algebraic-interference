@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "odd_cycle_max_cut"
+  ],
+  "definition_names": [
+    "transitionsFrom",
+    "lastOr",
+    "cycleCut"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

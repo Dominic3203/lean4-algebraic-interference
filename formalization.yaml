@@ -14,22 +14,25 @@ sources:
     authors:
       - "Dominic Shum"
     type: "original-proof"
-    relationship: "other"
-    note: "Triangle case is the classical frustration example (antiferromagnetic Ising triangle / MaxCut teaching example); the odd-cycle bound n-1 and its parity mechanism are standard folklore. This package formalises the statement and proof in Lean; no novelty claim is made for the mathematical result itself. Prepared for Palomar Registry submission, not yet submitted (awaiting maintainer decision)."
+    relationship: "independently-proves"
+    note: "Triangle case is the classical frustration example (antiferromagnetic Ising triangle / MaxCut teaching example); the odd-cycle bound n-1 and its parity mechanism are standard folklore. This package formalises the statement and proof in Lean; no novelty claim is made for the mathematical result itself. Submitted to Palomar Registry with maintainer approval 2026-12-30."
 
 classification:
   arxiv:
     - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05C70"
 
 files:
   challenge: "Challenge.lean"
   solution: "Solution.lean"
-  comparator: "Comparator.json"
+  comparator: "comparator.json"
 
 technical_details:
-  lean_version: "leanprover/lean4:v4.28.0"
+  lean_version: "leanprover/lean4:v4.37.1"
   dependencies: []
-  notes: "Lean core only, no Mathlib import. Compiled locally with Lean 4.37.1 (proof originally compiled under 4.36.0) (exit 0, no sorry in Solution.lean; Challenge.lean contains the statement with sorry by design for comparator checking). Not yet recompiled in the v4.28.0 toolchain environment; only core syntax is used, so risk is low but unverified for that version."
+  notes: "Lean core only, no Mathlib import. Compiled locally with Lean 4.37.1 (proof originally compiled under 4.36.0) (exit 0, no sorry in Solution.lean; Challenge.lean contains the statement with sorry by design for comparator checking). lean-toolchain pins v4.37.1, the version tested locally."
 
 automation:
   methods:
@@ -55,5 +58,4 @@ disclosures:
     note: "odd_cycle_max_cut depends only on the standard three axioms (propext, Classical.choice, Quot.sound) as printed by the local Lean."
   limitations: >
     Does not cover general-graph MaxCut, weighted MaxCut, or even
-    cycles. Not yet submitted to Palomar Registry; package prepared
-    only. Not recompiled under Lean v4.28.0 (see technical_details).
+    cycles. Submission prepared at the exact pushed commit; see proofs/upload.log.

@@ -1,3 +1,5 @@
+module
+
 /-
   TriangleMaxCut.lean — 最大分割三角形挫折上限（第一粒蛋）
 

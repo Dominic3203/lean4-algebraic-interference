@@ -1,3 +1,5 @@
+module
+
 /-!
 # Solution: Odd Cycle Maximum Cut
 
@@ -9,24 +11,24 @@ Shum 授權提交；黃色活文件，唔係定稿）。
 
 
 /-- 由 `prev` 開始行過清單，數相鄰唔相等（異號）嘅次數。 -/
-def transitionsFrom : Bool → List Bool → Nat
+public def transitionsFrom : Bool → List Bool → Nat
   | _, [] => 0
   | prev, x :: xs => (if prev != x then 1 else 0) + transitionsFrom x xs
 
 /-- 清單最後一個元素；空清單用預設值 `d`。 -/
-def lastOr : Bool → List Bool → Bool
+public def lastOr : Bool → List Bool → Bool
   | d, [] => d
   | _, x :: xs => lastOr x xs
 
 /-- 圈割值：相鄰異號邊數，加埋最後頂點返第一頂點嗰條邊
     （異號先計 1）。空清單（無頂點）割值 0。 -/
-def cycleCut : List Bool → Nat
+public def cycleCut : List Bool → Nat
   | [] => 0
   | x :: xs => transitionsFrom x xs + (if lastOr x xs != x then 1 else 0)
 
 /-- 奇偶性鎖：由 `prev` 行到清單尾，異號次數嘅奇偶
     由起點同終點係咪相等決定——相等則偶數，唔相等則奇數。 -/
-theorem transitionsFrom_parity (prev : Bool) (l : List Bool) :
+public theorem transitionsFrom_parity (prev : Bool) (l : List Bool) :
     transitionsFrom prev l % 2 = (if prev = lastOr prev l then 0 else 1) := by
   induction l generalizing prev with
   | nil => simp [transitionsFrom, lastOr]
@@ -36,7 +38,7 @@ theorem transitionsFrom_parity (prev : Bool) (l : List Bool) :
       simp_all [transitionsFrom, lastOr] <;> omega
 
 /-- 異號次數唔會多過行過嘅頂點數。 -/
-theorem transitionsFrom_le_length (prev : Bool) (l : List Bool) :
+public theorem transitionsFrom_le_length (prev : Bool) (l : List Bool) :
     transitionsFrom prev l ≤ l.length := by
   induction l generalizing prev with
   | nil => simp [transitionsFrom]
@@ -46,7 +48,7 @@ theorem transitionsFrom_le_length (prev : Bool) (l : List Bool) :
     split <;> omega
 
 /-- 繞圈返原點：圈割值必然係偶數。 -/
-theorem cycleCut_even (l : List Bool) : cycleCut l % 2 = 0 := by
+public theorem cycleCut_even (l : List Bool) : cycleCut l % 2 = 0 := by
   cases l with
   | nil => rfl
   | cons x xs =>
@@ -55,7 +57,7 @@ theorem cycleCut_even (l : List Bool) : cycleCut l % 2 = 0 := by
       simp_all [cycleCut] <;> omega
 
 /-- 圈割值唔會多過頂點數。 -/
-theorem cycleCut_le_length (l : List Bool) : cycleCut l ≤ l.length := by
+public theorem cycleCut_le_length (l : List Bool) : cycleCut l ≤ l.length := by
   cases l with
   | nil => simp [cycleCut]
   | cons x xs =>
@@ -65,7 +67,7 @@ theorem cycleCut_le_length (l : List Bool) : cycleCut l ≤ l.length := by
 
 /-- 上限：奇數圈任何賦值割值 ≤ n - 1
     （割值偶數、≤ n、n 奇數，三格夾出上限）。 -/
-theorem odd_cycle_cut_le (l : List Bool) (hodd : l.length % 2 = 1) :
+public theorem odd_cycle_cut_le (l : List Bool) (hodd : l.length % 2 = 1) :
     cycleCut l ≤ l.length - 1 := by
   have heven := cycleCut_even l
   have hle := cycleCut_le_length l
@@ -73,23 +75,23 @@ theorem odd_cycle_cut_le (l : List Bool) (hodd : l.length % 2 = 1) :
 
 /-- 交替賦值列：長度 2m+1，true、false 交替，首尾都係 true，
     只喺繞圈嗰條邊挫折。遞歸每次喺前面加一對 true、false。 -/
-def altOdd : Nat → List Bool
+public def altOdd : Nat → List Bool
   | 0 => [true]
   | m + 1 => true :: false :: altOdd m
 
-theorem altOdd_length (m : Nat) : (altOdd m).length = 2 * m + 1 := by
+public theorem altOdd_length (m : Nat) : (altOdd m).length = 2 * m + 1 := by
   induction m with
   | zero => rfl
   | succ m ih => simp [altOdd, ih]; omega
 
 /-- 交替列最後一個頂點係 true（預設值唔影響）。 -/
-theorem altOdd_lastOr (d : Bool) (m : Nat) : lastOr d (altOdd m) = true := by
+public theorem altOdd_lastOr (d : Bool) (m : Nat) : lastOr d (altOdd m) = true := by
   induction m generalizing d with
   | zero => rfl
   | succ m ih => exact ih (d := false)
 
 /-- 交替列割值恰好係 2m = (2m+1) - 1。 -/
-theorem altOdd_cycleCut (m : Nat) : cycleCut (altOdd m) = 2 * m := by
+public theorem altOdd_cycleCut (m : Nat) : cycleCut (altOdd m) = 2 * m := by
   induction m with
   | zero => rfl
   | succ m ih =>
@@ -112,7 +114,7 @@ theorem altOdd_cycleCut (m : Nat) : cycleCut (altOdd m) = 2 * m := by
     omega
 
 /-- 主定理：奇圈最大割值 = n - 1。 -/
-theorem odd_cycle_max_cut (m : Nat) :
+public theorem odd_cycle_max_cut (m : Nat) :
     (∀ l : List Bool, l.length = 2 * m + 1 → cycleCut l ≤ 2 * m) ∧
     (∃ l : List Bool, l.length = 2 * m + 1 ∧ cycleCut l = 2 * m) := by
   constructor

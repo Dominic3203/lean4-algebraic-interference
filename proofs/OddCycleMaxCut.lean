@@ -1,3 +1,5 @@
+module
+
 /-
   OddCycleMaxCut.lean — 奇圈推廣：奇數圈最大割上限（第三粒蛋）
 
