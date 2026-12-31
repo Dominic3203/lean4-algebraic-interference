@@ -1,0 +1,69 @@
+version: "1.0"
+
+project:
+  name: "gods_binomial_identity_finite"
+  description: "God's Binomial Identity, finite form: for natural numbers x_1..x_m, the product equals the alternating binomial sum over all subsets, prod_i x_i = sum_{S subset of univ} (-1)^(m-|S|) * C(sum_{i in S} x_i, m); plus the partition form splitting subsets by whether they contain the last coordinate, the two partial sums adding to the product. Core mechanism: cancellation of lower-degree terms in the alternating sum."
+  authors:
+    - "Dominic Shum"
+  responsible_maintainers:
+    - "Dominic Shum"
+  license: "MIT"
+
+sources:
+  - title: "Algebraic Interference"
+    authors:
+      - "Dominic Shum"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Preprint, Zenodo 24622404, DOI 10.5281/zenodo.24622404 (v2, 2026-11-28). This package formalises the finite binomial identity and its partition form from the author's god.lean (gist d5743df2e7b257e2aea5cc746ea206a3), first half only. Prepared 2026-12-31 for Palomar Registry submission after the submission cooldown (around 2027-01-05); not yet submitted."
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05A10"
+    - "11B65"
+
+files:
+  challenge: "GodChallenge.lean"
+  solution: "GodSolution.lean"
+  comparator: "god-comparator.json"
+
+technical_details:
+  lean_version: "leanprover/lean4:v4.37.1"
+  dependencies:
+    - "mathlib v4.37.1"
+  notes: "Imports Mathlib.Tactic, Mathlib.Data.Nat.Choose.Vandermonde, Mathlib.Data.Finset.Powerset. Proof rewritten by Finset induction to match current Mathlib API; statements identical to god.lean. GodChallenge.lean contains statements with sorry by design for comparator checking; GodSolution.lean has no sorry. Coexists with the odd-cycle package at repository root (Challenge.lean/Solution.lean/comparator.json/formalization.yaml), which is unchanged; this package is selected at submission time by comparator_config_path god-comparator.json and formalization_metadata_path god-formalization.yaml."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Lean 4 formalisation packaged by AI agent 晶晶 (Muse) under Dominic Shum's authorisation, 2026-12-31; mathematical result, identity and core mechanism (cancellation) are Dominic Shum's"
+  notes: "Statement correspondence and compilation checked as separate cells; upload record in proofs/upload.log. Tier: yellow (living document, not final)."
+
+review:
+  status: "author-verified"
+
+disclosures:
+  ai_usage:
+    category: "hybrid"
+    statement: >
+      The identity, research direction, core mechanism (cancellation),
+      and authorisation are Dominic Shum's. The Lean packaging,
+      API-adapted proof rewrite, and documentation were produced by
+      the AI agent 晶晶 and machine-checked by the Lean kernel.
+      Statement-to-intent correspondence is documented in
+      GodChallenge.lean docstrings.
+  axioms_used:
+    standard_only: true
+    custom_axioms: []
+    note: "product_eq_sum_binomial_fin and vectorInterference_eq_prod depend only on the standard three axioms (propext, Classical.choice, Quot.sound) as printed by local Lean with Mathlib."
+  limitations: >
+    Finite natural-number form only. Does not include the
+    MonotoneErrorBound error bounds from god.lean, which rest on four
+    custom hardware axioms (hw_add_error_lower/upper,
+    ideal_lns_add_monotone, ideal_lns_add_translate) and are excluded
+    from this package. No real-number or limit extension is claimed.
+    Not yet submitted to Palomar Registry (submission cooldown until
+    around 2027-01-05).
