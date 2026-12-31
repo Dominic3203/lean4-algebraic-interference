@@ -14,7 +14,7 @@ sources:
     authors:
       - "Dominic Shum"
     type: "original-proof"
-    relationship: "independently-proves"
+    relationship: "other"
     note: "Triangle case is the classical frustration example (antiferromagnetic Ising triangle / MaxCut teaching example); the odd-cycle bound n-1 and its parity mechanism are standard folklore. This package formalises the statement and proof in Lean; no novelty claim is made for the mathematical result itself. Submitted to Palomar Registry with maintainer approval 2026-12-30."
 
 classification:
