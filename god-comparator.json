@@ -1,1 +1,14 @@
-{"challenge_module":"GodChallenge","definition_names":["partZero","partOne","serialAIU_finset"],"permitted_axioms":["propext","Quot.sound","Classical.choice"],"solution_module":"GodSolution","theorem_names":["product_eq_sum_binomial_fin","vectorInterference_eq_prod"]}
+{
+  "challenge_module": "GodChallenge",
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "solution_module": "GodSolution",
+  "theorem_names": [
+    "product_eq_sum_binomial_fin",
+    "vectorInterference_eq_prod"
+  ]
+}
